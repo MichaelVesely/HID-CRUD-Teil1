@@ -4,6 +4,7 @@
   <mat-form-field>
     <mat-label>Name</mat-label>
     <input matInput type="input" formControlName="name" /><br />
+    <mat-error>Kein Name eingegeben</mat-error>
   </mat-form-field>
 
   <mat-form-field>
@@ -11,6 +12,7 @@
     <input matInput [matDatepicker]="picker" formControlName="birthdate" [max]="maxDate" />
     <mat-datepicker-toggle matIconSuffix [for]="picker" />
     <mat-datepicker #picker />
+    <mat-error>Kein Datum ausgewählt</mat-error>
   </mat-form-field>
 
   <mat-form-field>
@@ -20,6 +22,7 @@
         <mat-option [value]="course.id">{{ course.name }}</mat-option>
       }
     </mat-select>
+    <mat-error>Kein Kurs ausgewählt</mat-error>
   </mat-form-field>
 
   <mat-checkbox formControlName="newsletter">Newsletter abonnieren</mat-checkbox>
@@ -28,6 +31,7 @@
     <mat-form-field>
       <mat-label>E-Mail</mat-label>
       <input matInput type="input" formControlName="email" />
+      <mat-error>Keine gültige E-Mail eingegeben</mat-error>
     </mat-form-field>
   }
 

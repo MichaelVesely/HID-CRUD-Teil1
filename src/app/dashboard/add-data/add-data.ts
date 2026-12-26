@@ -81,4 +81,6 @@ export class AddData {
       formDirective.resetForm();
     }
   }
+
+  protected readonly name = name;
 }
