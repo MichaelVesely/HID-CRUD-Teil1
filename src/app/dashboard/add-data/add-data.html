@@ -1,4 +1,4 @@
-<form [formGroup]="signupForm" #formDirective="ngForm" (ngSubmit)="onSubmit()">
+<form [formGroup]="signupForm" #formDirective="ngForm" (ngSubmit)="onSubmit(formDirective)">
   <h2>Zum Kurs anmelden!</h2>
 
   <mat-form-field>
@@ -8,7 +8,7 @@
 
   <mat-form-field>
     <mat-label>Geburtsdatum</mat-label>
-    <input matInput [matDatepicker]="picker" formControlName="birthdate" />
+    <input matInput [matDatepicker]="picker" formControlName="birthdate" [max]="maxDate" />
     <mat-datepicker-toggle matIconSuffix [for]="picker" />
     <mat-datepicker #picker />
   </mat-form-field>
@@ -21,6 +21,15 @@
       }
     </mat-select>
   </mat-form-field>
+
+  <mat-checkbox formControlName="newsletter">Newsletter abonnieren</mat-checkbox>
+
+  @if (signupForm.get("newsletter")?.value === true) {
+    <mat-form-field>
+      <mat-label>E-Mail</mat-label>
+      <input matInput type="input" formControlName="email" />
+    </mat-form-field>
+  }
 
   <button matButton="filled" type="submit">Erfassen</button>
 </form>
