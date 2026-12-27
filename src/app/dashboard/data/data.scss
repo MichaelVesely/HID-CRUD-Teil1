@@ -1,0 +1,51 @@
+.grid-section {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  margin-bottom: 32px;
+}
+
+.grid-container {
+  grid-column: 1 / -1;
+}
+
+.grid-row {
+  display: grid;
+  gap: 8px;
+  padding: 8px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.grid-header {
+  font-weight: 500;
+  border-bottom: 2px solid #ccc;
+}
+
+.courses-grid .grid-row {
+  grid-template-columns: 1.1fr 1.4fr 1.7fr 0.9fr 1.2fr 2.9fr;
+}
+
+.registrations-grid .grid-row {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-cell {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.dates-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 992px) {
+  .grid-container {
+    grid-column: 2 / span 10;
+  }
+
+  .grid-row {
+    height: 100px;
+    align-items: center;
+  }
+}

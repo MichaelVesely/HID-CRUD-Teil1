@@ -1,69 +1,52 @@
-<table mat-table [dataSource]="store.courses()">
+<section class="grid-section">
+  <div class="grid-container courses-grid">
+    <div class="grid-row grid-header">
+      <div class="grid-cell">Kurs</div>
+      <div class="grid-cell">Veranstaltungsort</div>
+      <div class="grid-cell">Adresse des Veranstaltungsortes</div>
+      <div class="grid-cell">Öffentlich erreichbar?</div>
+      <div class="grid-cell">Kursleiter</div>
+      <div class="grid-cell">Alle Termine</div>
+    </div>
 
-  <ng-container matColumnDef="course">
-    <th mat-header-cell *matHeaderCellDef>Kurs</th>
-    <td mat-cell *matCellDef="let element">{{ element.name }}</td>
-  </ng-container>
+    @for (course of store.courses(); track $index) {
+      <div class="grid-row">
+        <div class="grid-cell">{{ course.name }}</div>
+        <div class="grid-cell">{{ course.eventLocation.name }}</div>
+        <div class="grid-cell">{{ course.eventLocation.address }}</div>
+        <div class="grid-cell">{{ course.eventLocation.venueByPublicTansport == true ? 'Ja' : 'Nein' }}</div>
+        <div class="grid-cell">{{ course.instructor }}</div>
+        <div class="grid-cell">
+          <ul class="dates-list">
+            @for (date of course.dates; track $index) {
+              <li>
+                <span>{{ date.begin | date: "MMM dd, yyyy 'um' hh:mm a" }}</span> -
+                <span>{{ date.end | date: "MMM dd, yyyy 'um' hh:mm a" }}</span>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+    }
+  </div>
+</section>
 
-  <ng-container matColumnDef="location">
-    <th mat-header-cell *matHeaderCellDef>Veranstaltungsort</th>
-    <td mat-cell *matCellDef="let element">{{ element.eventLocation.name }}</td>
-  </ng-container>
+<section class="grid-section">
+  <div class="grid-container registrations-grid">
+    <h1>Alle Anmeldungen</h1>
 
-  <ng-container matColumnDef="address">
-    <th mat-header-cell *matHeaderCellDef>Adresse des Veranstaltungsortes</th>
-    <td mat-cell *matCellDef="let element">{{ element.eventLocation.address }}</td>
-  </ng-container>
+    <div class="grid-row grid-header">
+      <div class="grid-cell">Name</div>
+      <div class="grid-cell">Geburtsdatum</div>
+      <div class="grid-cell">Kurs</div>
+    </div>
 
-  <ng-container matColumnDef="publicTransport">
-    <th mat-header-cell *matHeaderCellDef>Öffentlich erreichbar?</th>
-    <td mat-cell *matCellDef="let element">{{ element.eventLocation.venueByPublicTansport == true ? 'Ja' : 'Nein' }}</td>
-  </ng-container>
-
-  <ng-container matColumnDef="coach">
-    <th mat-header-cell *matHeaderCellDef>Kursleiter</th>
-    <td mat-cell *matCellDef="let element">{{ element.instructor }}</td>
-  </ng-container>
-
-  <ng-container matColumnDef="appointments">
-    <th mat-header-cell *matHeaderCellDef>Alle Termine</th>
-    <td mat-cell *matCellDef="let element">
-      <mat-list role="list">
-        @for (date of element.dates; track $index) {
-          <mat-list-item role="listitem">
-            <span>{{ date.begin | date: "MMM dd, yyyy 'um' hh:mm a" }}</span> -
-            <span>{{ date.end | date: "MMM dd, yyyy 'um' hh:mm a" }}</span>
-          </mat-list-item>
-        }
-      </mat-list>
-    </td>
-  </ng-container>
-
-  <tr mat-header-row *matHeaderRowDef="['course', 'location', 'address', 'publicTransport', 'coach', 'appointments']"></tr>
-  <tr mat-row *matRowDef="let row; columns: ['course', 'location', 'address', 'publicTransport', 'coach', 'appointments'];"></tr>
-
-</table>
-
-
-<h1>Alle Anmeldungen</h1>
-<table mat-table [dataSource]="store.registrations()">
-
-  <ng-container matColumnDef="name">
-    <th mat-header-cell *matHeaderCellDef>Name</th>
-    <td mat-cell *matCellDef="let element">{{ element.name }}</td>
-  </ng-container>
-
-  <ng-container matColumnDef="birthdate">
-    <th mat-header-cell *matHeaderCellDef>Geburtsdatum</th>
-    <td mat-cell *matCellDef="let element">{{ element.birthdate }}</td>
-  </ng-container>
-
-  <ng-container matColumnDef="course">
-    <th mat-header-cell *matHeaderCellDef>Kurs</th>
-    <td mat-cell *matCellDef="let element">{{ element.course?.name }}</td>
-  </ng-container>
-
-  <tr mat-header-row *matHeaderRowDef="['name', 'birthdate', 'course']"></tr>
-  <tr mat-row *matRowDef="let row; columns: ['name', 'birthdate', 'course'];"></tr>
-
-</table>
+    @for (registration of store.registrations(); track $index) {
+      <div class="grid-row">
+        <div class="grid-cell">{{ registration.name }}</div>
+        <div class="grid-cell">{{ registration.birthdate }}</div>
+        <div class="grid-cell">{{ registration.course?.name }}</div>
+      </div>
+    }
+  </div>
+</section>
