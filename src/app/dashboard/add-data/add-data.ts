@@ -8,18 +8,13 @@ import {
 } from '@angular/forms';
 import { Store } from '../../shared/store';
 import { Backend } from '../../shared/backend';
-import { MatFormField, MatInput, MatInputModule } from '@angular/material/input';
-import {
-  MatDatepicker,
-  MatDatepickerInput,
-  MatDatepickerModule,
-  MatDatepickerToggle,
-} from '@angular/material/datepicker';
-import { MAT_DATE_LOCALE, MatOption, provideNativeDateAdapter } from '@angular/material/core';
+import { MatInputModule } from '@angular/material/input';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MAT_DATE_LOCALE, provideNativeDateAdapter } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatSelect } from '@angular/material/select';
-import { MatButton } from '@angular/material/button';
-import { MatCheckbox } from '@angular/material/checkbox';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
@@ -27,18 +22,12 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
   providers: [provideNativeDateAdapter(), { provide: MAT_DATE_LOCALE, useValue: 'de-AT' }],
   imports: [
     ReactiveFormsModule,
-    MatFormField,
-    MatInput,
-    MatDatepickerInput,
-    MatDatepickerToggle,
-    MatDatepicker,
     MatFormFieldModule,
     MatInputModule,
     MatDatepickerModule,
-    MatSelect,
-    MatOption,
-    MatButton,
-    MatCheckbox,
+    MatSelectModule,
+    MatButtonModule,
+    MatCheckboxModule,
   ],
   templateUrl: './add-data.html',
   styleUrl: './add-data.scss',
@@ -49,15 +38,16 @@ export class AddData {
   private backend = inject(Backend);
   public signupForm!: FormGroup;
   private destroyRef = inject(DestroyRef);
+  protected minDate: Date = new Date(1900, 0, 1);
   protected maxDate: Date = new Date();
 
   ngOnInit() {
     this.signupForm = this.fb.group({
-      name: ['', Validators.required],
+      name: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(50)]],
       birthdate: ['', Validators.required],
       courseId: ['', Validators.required],
       newsletter: [false],
-      email: ['', Validators.email],
+      email: [''],
     });
 
     const newsletterControl = this.signupForm.get('newsletter');
@@ -69,7 +59,8 @@ export class AddData {
         if (isSubscribed) {
           emailControl?.setValidators([Validators.required, Validators.email]);
         } else {
-          emailControl?.setValidators([Validators.email]);
+          emailControl?.clearValidators();
+          emailControl?.reset('');
         }
         emailControl?.updateValueAndValidity();
       });
@@ -78,9 +69,7 @@ export class AddData {
   onSubmit(formDirective: FormGroupDirective) {
     if (this.signupForm.valid) {
       this.backend.addRegistration(this.signupForm.value);
-      formDirective.resetForm();
+      formDirective.resetForm({ newsletter: false });
     }
   }
-
-  protected readonly name = name;
 }
